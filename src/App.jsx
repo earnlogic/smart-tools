@@ -1,6 +1,30 @@
 import QRScanner from "./tools/QRScanner.jsx";
 import { useState } from "react";
 import QRGenerator from "./tools/QRGenerator.jsx";
+import {
+  SecureQRGenerator,
+  SecureQRScanner,
+  QRDesignMaker,
+  BarcodeGenerator,
+  BarcodeScanner
+} from "./tools/QRBarcodeTools.jsx";
+const extraTools = {
+  "Secure QR Generator": SecureQRGenerator,
+  "Secure QR Scanner": SecureQRScanner,
+  "QR Design Maker": QRDesignMaker,
+  "Barcode Generator": BarcodeGenerator,
+  "Barcode Scanner": BarcodeScanner
+};
+
+const usableTools = [
+  "QR Generator",
+  "QR Scanner",
+  "Secure QR Generator",
+  "Secure QR Scanner",
+  "QR Design Maker",
+  "Barcode Generator",
+  "Barcode Scanner"
+];
 const tools = [
   ["QR Generator", "QR কোড তৈরি", "QR & Barcode", "🔳"],
   ["QR Scanner", "QR কোড স্ক্যান", "QR & Barcode", "📷"],
