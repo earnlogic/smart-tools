@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import QRGenerator from "./tools/QRGenerator.jsx";
 const tools = [
   ["QR Generator", "QR কোড তৈরি", "QR & Barcode", "🔳"],
   ["QR Scanner", "QR কোড স্ক্যান", "QR & Barcode", "📷"],
@@ -73,7 +73,7 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All Tools");
   const [dark, setDark] = useState(false);
-
+const [activeTool, setActiveTool] = useState(null);
   const bn = language === "bn";
 
   const filtered = tools.filter(([en, bd, cat]) => {
@@ -86,7 +86,22 @@ export default function App() {
 
     return matchesCategory && matchesSearch;
   });
-
+if (activeTool === "QR Generator") {
+  return (
+    <div className={dark ? "app dark" : "app"}>
+      <header className="header">
+        <button onClick={() => setActiveTool(null)}>
+          ← {bn ? "ফিরে যান" : "Back"}
+        </button>
+        <span>Smart Tools</span>
+      </header>
+      <QRGenerator
+        language={language}
+        onBack={() => setActiveTool(null)}
+      />
+    </div>
+  );
+}
   return (
     <div className={dark ? "app dark" : "app"}>
       <header className="header">
@@ -167,10 +182,16 @@ export default function App() {
                 </div>
                 <h3>{bn ? bd : en}</h3>
                 <p>{bn ? en : bd}</p>
-                <button className="open-button" disabled>
-                  {bn ? "শীঘ্রই আসছে" : "Coming Soon"}
-                  <span>→</span>
-                </button>
+                <button
+  className="open-button"
+  disabled={en !== "QR Generator"}
+  onClick={() => setActiveTool(en)}
+>
+  {en === "QR Generator"
+    ? (bn ? "টুল ব্যবহার করুন" : "Open Tool")
+    : (bn ? "শীঘ্রই আসছে" : "Coming Soon")}
+  <span>→</span>
+</button>
               </article>
             ))}
           </div>
