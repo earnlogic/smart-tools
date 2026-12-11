@@ -182,14 +182,16 @@ if (activeTool === "QR Generator") {
                 </div>
                 <h3>{bn ? bd : en}</h3>
                 <p>{bn ? en : bd}</p>
-                <button
+
+<button
   className="open-button"
-  disabled={en !== "QR Generator"}
+  disabled={en !== "QR Generator" && en !== "QR Scanner"}
   onClick={() => setActiveTool(en)}
 >
-  {en === "QR Generator"
+  {en === "QR Generator" || en === "QR Scanner"
     ? (bn ? "টুল ব্যবহার করুন" : "Open Tool")
     : (bn ? "শীঘ্রই আসছে" : "Coming Soon")}
+
   <span>→</span>
 </button>
               </article>
