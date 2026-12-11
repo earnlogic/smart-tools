@@ -328,18 +328,23 @@ if (activeTool === "QR Generator") {
                 </div>
                 <h3>{bn ? bd : en}</h3>
                 <p>{bn ? en : bd}</p>
+const extraTools = {
+  "Secure QR Generator": SecureQRGenerator,
+  "Secure QR Scanner": SecureQRScanner,
+  "QR Design Maker": QRDesignMaker,
+  "Barcode Generator": BarcodeGenerator,
+  "Barcode Scanner": BarcodeScanner
+};
 
-<button
-  className="open-button"
-  disabled={en !== "QR Generator" && en !== "QR Scanner"}
-  onClick={() => setActiveTool(en)}
->
-  {en === "QR Generator" || en === "QR Scanner"
-    ? (bn ? "টুল ব্যবহার করুন" : "Open Tool")
-    : (bn ? "শীঘ্রই আসছে" : "Coming Soon")}
-
-  <span>→</span>
-</button>
+const usableTools = [
+  "QR Generator",
+  "QR Scanner",
+  "Secure QR Generator",
+  "Secure QR Scanner",
+  "QR Design Maker",
+  "Barcode Generator",
+  "Barcode Scanner"
+];
               </article>
             ))}
           </div>
