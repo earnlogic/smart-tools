@@ -1,3 +1,4 @@
+import QRScanner from "./tools/QRScanner.jsx";
 import { useState } from "react";
 import QRGenerator from "./tools/QRGenerator.jsx";
 const tools = [
@@ -102,6 +103,23 @@ if (activeTool === "QR Generator") {
     </div>
   );
 }
+  if (activeTool === "QR Scanner") {
+  return (
+    <div className={dark ? "app dark" : "app"}>
+      <header className="header">
+        <button onClick={() => setActiveTool(null)}>
+          ← {bn ? "ফিরে যান" : "Back"}
+        </button>
+        <span>Smart Tools</span>
+      </header>
+
+      <QRScanner
+        language={language}
+        onBack={() => setActiveTool(null)}
+      />
+    </div>
+  );
+  }
   return (
     <div className={dark ? "app dark" : "app"}>
       <header className="header">
