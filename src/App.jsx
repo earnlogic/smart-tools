@@ -144,8 +144,112 @@ if (activeTool === "QR Generator") {
     </div>
   );
   }
+  const ExtraTool = extraTools[activeTool];
+
+  if (ExtraTool) {
+    return (
+      <div className={dark ? "app dark" : "app"}>
+        <header className="header">
+          <button onClick={() => setActiveTool(null)}>
+            ← {bn ? "ফিরে যান" : "Back"}
+          </button>
+          <span>Smart Tools</span>
+        </header>
+
+        <ExtraTool
+          language={language}
+          onBack={() => setActiveTool(null)}
+        />
+      </div>
+    );
+  }if (activeTool === "QR Generator") {
   return (
     <div className={dark ? "app dark" : "app"}>
+      <header className="header">
+        <button onClick={() => setActiveTool(null)}>
+          ← {bn ? "ফিরে যান" : "Back"}
+        </button>
+        <span>Smart Tools</span>
+      </header>
+      <QRGenerator
+        language={language}
+        onBack={() => setActiveTool(null)}
+      />
+    </div>
+  );
+}
+  if (activeTool === "QR Scanner") {
+  return (
+    <div className={dark ? "app dark" : "app"}>
+      <header className="header">
+        <button onClick={() => setActiveTool(null)}>
+          ← {bn ? "ফিরে যান" : "Back"}
+        </button>
+        <span>Smart Tools</span>
+      </header>
+
+      <QRScanner
+        language={language}
+        onBack={() => setActiveTool(null)}
+      />
+    </div>
+  );
+  }
+  return (
+    <div className={dark ? "app dark" : "app"}>
+      <header className="header">
+        <a className="logo" href="#">
+          <span className="logo-icon">✦</span>
+          <span>Smart Tools</span>
+        </a>
+
+        <div className="header-actions">
+          <button onClick={() => setLanguage(bn ? "en" : "bn")}>
+            {bn ? "English" : "বাংলা"}
+          </button>
+          <button onClick={() => setDark(!dark)}>
+            {dark ? "☀️" : "🌙"}
+          </button>
+        </div>
+      </header>
+
+      <main>="hero">
+          <div className="badge">✦ Smart Tools Collection</div>
+
+          <h1>
+            {bn ? "আপনার প্রয়োজনীয় সব টুল" : "All the Tools You Need"}
+            <span>.</span>
+          </h1>
+
+          <p>
+            {bn
+              ? "সহজ, আধুনিক ও স্মার্ট টুলস। দৈনন্দিন কাজ করুন আরও সহজে।"
+              : "Simple, modern and smart tools for your everyday tasks."}
+          </p>
+
+          <div className="search-box">
+            <span>🔍</span>
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={bn ? "আপনার প্রয়োজনীয় টুল খুঁজুন..." : "Search for a tool..."}
+            />
+          </div>
+
+          <div className="tool-count">
+            ✦ {bn ? "৪০টি প্রয়োজনীয় টুল" : "40 Useful Tools"}
+          </div>
+        </section>
+
+        <section className="tools-section">
+          <div className="section-heading">
+            <div>
+              <h2>{bn ? "আমাদের টুলস" : "Explore Tools"}</h2>
+              <p>
+                {bn
+  return (
+    <div className={dark
+        <section className ? "app dark" : "app"}>
       <header className="header">
         <a className="logo" href="#">
           <span className="logo-icon">✦</span>
