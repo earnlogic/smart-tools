@@ -4,6 +4,7 @@ import QRGenerator from "./tools/QRGenerator.jsx";
 import QRScanner from "./tools/QRScanner.jsx";
 import QuoteWithImage from "./tools/QuoteWithImage.jsx";
 import CardMakerTools from "./tools/CardMakerTools.jsx";
+import PDFTextCorrection from "./tools/PDFTextCorrection.jsx";
 import {
   SecureQRGenerator,
   SecureQRScanner,
@@ -461,6 +462,7 @@ const extraTools = {
   "Barcode Generator": BarcodeGenerator,
   "Barcode Scanner": BarcodeScanner,
 "Visiting Card Maker": CardMakerTools,
+  "PDF Text Editor": PDFTextCorrection,
 "Photo Card Maker": CardMakerTools,
   "Quote with Image": QuoteWithImage,
   "Image Compressor": ImageTools,
@@ -482,6 +484,7 @@ const usableTools = [
   "Image Compressor",
   "Quote with Image",
   "Visiting Card Maker",
+  "PDF Text Editor",
 "Photo Card Maker",
   "Image Resizer",
   "Image Converter",
