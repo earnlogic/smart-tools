@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import QRGenerator from "./tools/QRGenerator.jsx";
 import QRScanner from "./tools/QRScanner.jsx";
 
+import CardMakerTools from "./tools/CardMakerTools.jsx";
 import {
   SecureQRGenerator,
   SecureQRScanner,
@@ -459,7 +460,8 @@ const extraTools = {
   "QR Design Maker": QRDesignMaker,
   "Barcode Generator": BarcodeGenerator,
   "Barcode Scanner": BarcodeScanner,
-
+"Visiting Card Maker": CardMakerTools,
+"Photo Card Maker": CardMakerTools,
   "Image Compressor": ImageTools,
   "Image Resizer": ImageTools,
   "Image Converter": ImageTools,
@@ -477,6 +479,8 @@ const usableTools = [
   "Barcode Generator",
   "Barcode Scanner",
   "Image Compressor",
+  "Visiting Card Maker",
+"Photo Card Maker",
   "Image Resizer",
   "Image Converter",
   "Watermark Maker",
